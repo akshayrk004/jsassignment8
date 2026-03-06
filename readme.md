@@ -152,12 +152,20 @@ Calculate the total cost of the cart.
 let cart = [
   { item: "Shirt", price: 500, quantity: 2 },
   { item: "Shoes", price: 2000, quantity: 1 },
-  { item: "Hat", price: 300, quantity: 3 }
+  { item: "Hat", price: 300, quantity: 3 },
 ];
-let total = cart.reduce(function(sum, product) {
-  return sum + (product.price * product.quantity);
-}, 0);
-console.log(total);
+let totalCost = 0;
+let i = 0;
+let arr = [0];
+while (i < cart.length) {
+  let itemPrice = cart[i].price * cart[i].quantity;
+  arr[i + 1] = itemPrice;
+  i++;
+}
+let totalPrice = arr.reduce((accumulator, amount) => {
+  return accumulator + amount;
+});
+console.log(totalPrice);
 ```
 
 ## 11. Find + Condition
